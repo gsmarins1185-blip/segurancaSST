@@ -1,0 +1,74 @@
+classDiagram
+    class Colaborador {
+        +int id
+        +string nome
+        +string cpf
+        +string matricula
+        +Date dataAdmissao
+    }
+    class Setor {
+        +int id
+        +string nome
+        +string descricao
+    }
+    class Cargo {
+        +int id
+        +string nome
+        +string nivelRisco
+    }
+    class EPI {
+        +int id
+        +string nome
+        +string ca
+        +Date validade
+    }
+    class EntregaEPI {
+        +int id
+        +Date dataEntrega
+        +Date dataDevolucao
+        +int quantidade
+    }
+    class Acidente {
+        +int id
+        +Date data
+        +string descricao
+        +string gravidade
+        +bool comAfastamento
+    }
+    class ExameMedico {
+        +int id
+        +string tipo
+        +Date data
+        +string resultado
+        +Date validade
+    }
+    class Treinamento {
+        +int id
+        +string nome
+        +Date data
+        +int cargaHoraria
+        +Date validade
+    }
+    class Inspecao {
+        +int id
+        +Date data
+        +string responsavel
+        +string situacao
+    }
+    class Relatorio {
+        +gerarPorColaborador()
+        +gerarPorSetor()
+        +listarEpisVencidos()
+    }
+
+    Colaborador --> Setor : pertence a
+    Colaborador --> Cargo : ocupa
+    EntregaEPI --> Colaborador : entregue a
+    EntregaEPI --> EPI : refere-se a
+    Acidente --> Colaborador : envolve
+    ExameMedico --> Colaborador : feito por
+    Treinamento --> Colaborador : realizado por
+    Inspecao --> Setor : inspeciona
+    Relatorio ..> Colaborador
+    Relatorio ..> EntregaEPI
+    Relatorio ..> Inspecao

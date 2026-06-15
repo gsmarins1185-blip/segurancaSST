@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema SST</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <span>🦺</span>
+    </div>
+
+    <a class="nav-item ativo" href="#" data-modulo="home">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Início</span>
+    </a>
+    <a class="nav-item" href="#" data-modulo="colaboradores">
+      <span class="nav-icon">👷</span>
+      <span class="nav-label">Colaboradores</span>
+    </a>
+    <a class="nav-item" href="#" data-modulo="setores">
+      <span class="nav-icon">🏭</span>
+      <span class="nav-label">Setores</span>
+    </a>
+    <a class="nav-item" href="#" data-modulo="cargos">
+      <span class="nav-icon">📋</span>
+      <span class="nav-label">Cargos</span>
+    </a>
+    <a class="nav-item" href="#" data-modulo="epis">
+      <span class="nav-icon">🥽</span>
+      <span class="nav-label">EPIs</span>
+    </a>
+    <a class="nav-item" href="#" data-modulo="entrega-epi">
+      <span class="nav-icon">📦</span>
+      <span class="nav-label">Entrega de EPI</span>
+    </a>
+    <a class="nav-item" href="#" data-modulo="acidentes">
+      <span class="nav-icon">⚠️</span>
+      <span class="nav-label">Acidentes</span>
+    </a>
+    <a class="nav-item" href="#" data-modulo="exames">
+      <span class="nav-icon">🩺</span>
+      <span class="nav-label">Exames Médicos</span>
+    </a>
+    <a class="nav-item" href="#" data-modulo="treinamentos">
+      <span class="nav-icon">📚</span>
+      <span class="nav-label">Treinamentos</span>
+    </a>
+    <a class="nav-item" href="#" data-modulo="inspecoes">
+      <span class="nav-icon">🔍</span>
+      <span class="nav-label">Inspeções</span>
+    </a>
+    <a class="nav-item" href="#" data-modulo="relatorios">
+      <span class="nav-icon">📊</span>
+      <span class="nav-label">Relatórios</span>
+    </a>
+  </nav>
+
+  <!-- ÁREA PRINCIPAL -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <span class="topbar-titulo" id="topbar-titulo">Início</span>
+      <span class="topbar-badge">SST</span>
+    </header>
+
+    <!-- CONTEÚDO (trocado pelo controller de cada módulo) -->
+    <div class="conteudo" id="conteudo">
+      <div class="boas-vindas">
+        <div class="icone-bv">🦺</div>
+        <h2>Sistema de Saúde e Segurança do Trabalho</h2>
+        <p>Selecione um módulo no menu lateral para começar.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MODELS -->
+  <script src="models/Colaborador.js"></script>
+  <script src="models/CadastroColaborador.js"></script>
+
+  <!-- CONTROLLERS (cada módulo terá o seu) -->
+  <script src="controllers/ColaboradorController.js"></script>
+
+</body>
+</html>
+
+  <!-- ROTEADOR: escuta o menu e chama o controller certo -->
+  <script>
+    document.querySelectorAll(".nav-item").forEach(function(item) {
+      item.addEventListener("click", function(e) {
+        e.preventDefault();
+
+        // marca o item ativo
+        document.querySelectorAll(".nav-item").forEach(function(i) { i.classList.remove("ativo"); });
+        item.classList.add("ativo");
+
+        const modulo = item.getAttribute("data-modulo");
+
+        if (modulo === "home") {
+          document.getElementById("topbar-titulo").textContent = "Início";
+          document.getElementById("conteudo").innerHTML = `
+            <div class="boas-vindas">
+              <div class="icone-bv">🦺</div>
+              <h2>Sistema de Saúde e Segurança do Trabalho</h2>
+              <p>Selecione um módulo no menu lateral para começar.</p>
+            </div>`;
+        } else if (modulo === "colaboradores") {
+          carregarColaboradores();
+        } else {
+          document.getElementById("topbar-titulo").textContent = item.querySelector(".nav-label").textContent;
+          document.getElementById("conteudo").innerHTML = `
+            <div class="boas-vindas">
+              <div class="icone-bv">🚧</div>
+              <h2>Módulo em construção</h2>
+              <p>Este módulo será implementado em breve.</p>
+            </div>`;
+        }
+      });
+    });
+  </script>
